@@ -1,36 +1,19 @@
-
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { SiteNavigation } from "@/components/site-navigation";
 
 export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Link href="/" aria-label="KRAFENIO homepage">
-          <Image
-            src="/brand/krafenio-logo.png"
-            alt="KRAFENIO"
-            width={260}
-            height={87}
-            priority
-            style={{
-              width: 220,
-              height: "auto",
-              mixBlendMode: "screen",
-            }}
-          />
+        <Link href="/" className="brand-link" aria-label="KRAFENIO home">
+          <Image src="/brand/krafenio-mark.png" alt="" width={48} height={48} priority className="brand-mark" />
+          <span className="brand-wordmark">KRAFENIO<span>.</span></span>
         </Link>
-
-        <nav className="nav">
-          <Link href="/about">About</Link>
-          <Link href="/services">Services</Link>
-          <Link href="/industries">Industries</Link>
-          <Link href="/careers">Careers</Link>
-          <Link href="/contact">Contact</Link>
-        </nav>
-
-        <Link className="btn" href="/contact">
-          Start a project
+        <SiteNavigation />
+        <Link className="button button-primary header-cta" href="/contact">
+          Get in Touch <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
       </div>
     </header>

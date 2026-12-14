@@ -1,49 +1,81 @@
-# KRAFENIO 2.0 — Complete Platform Foundation
+# KRAFENIO Platform
 
-This repository is a full-stack MVP foundation for KRAFENIO: public corporate website, shared login, role model, workspace overview, business data schema, contact inquiry intake, and Render deployment configuration.
+KRAFENIO is a Next.js application containing the public corporate website and an early internal platform foundation.
 
-## Stack
-- Node.js 26.13.1; pnpm 10.14.0
-- Next.js 15.5.3, React 19, TypeScript
-- PostgreSQL, Prisma 6.15
-- No Docker
-- Render Web Service (not Static Site)
+## Technology stack
 
-## Run on Windows
-1. Install Node 26.13.1 and PostgreSQL.
-2. Create database `krafenio`.
-3. Copy `.env.example` to `.env` and set a strong `AUTH_SECRET`, database URL, and seed admin password (12+ chars).
-4. Run:
-   ```powershell
+- Node.js 26.x
+- pnpm 10.14.0
+- Next.js 15.5.28
+- React 19
+- TypeScript 5.9.2
+- Tailwind CSS 4.1.13
+- PostgreSQL
+- Prisma 6.15.0
+
+## Local development
+
+1. Install Node.js 26.x and PostgreSQL.
+2. Create a local PostgreSQL database.
+3. Copy `.env.example` to `.env` and set a local `DATABASE_URL`, a strong `AUTH_SECRET`, `APP_URL`, and seed administrator values.
+4. Install dependencies and prepare Prisma:
+
+   ```bash
    corepack enable
    corepack prepare pnpm@10.14.0 --activate
-   pnpm install
+   pnpm install --frozen-lockfile
    pnpm prisma generate
    pnpm prisma db push
    pnpm db:seed
    pnpm dev
    ```
-5. Open http://localhost:3000.
 
-## Deploy
-Push to a private GitHub repository and create a Render **Web Service**. The app needs server-side rendering, API routes, authentication, and PostgreSQL. Do not deploy it as a Static Site.
+5. Open `http://localhost:3000`.
 
-Render build command:
-`corepack enable && corepack prepare pnpm@10.14.0 --activate && pnpm install --frozen-lockfile && pnpm prisma generate && pnpm prisma db push && pnpm build`
+`prisma db push` is included here only as a local-development convenience. Do not run it automatically as part of a production build or deployment. Review the existing production database and migration history before applying schema changes.
 
-Start command:
-`pnpm start`
+## Build and run
 
-Set `DATABASE_URL`, `AUTH_SECRET`, `APP_URL`, `SEED_ADMIN_EMAIL`, and `SEED_ADMIN_PASSWORD` in Render. Use a strong unique admin password. Review Render plan costs before provisioning.
+```bash
+pnpm install --frozen-lockfile
+pnpm build
+pnpm start
+```
 
-## Important status
-This is an initial runnable platform foundation, not a finished enterprise product. It includes a public corporate site, database schema, authentication foundation, contact intake, and workspace overview. The remaining management pages, detailed CRUD workflows, client-specific access, candidate application flows, secure object storage, email delivery, audit logging integration, MFA, password reset, rate limiting, CSRF/origin hardening, automated integration/E2E tests, and legal review must be completed before production use.
+The `build` script generates Prisma Client and builds the Next.js application. Production database migrations must be planned and applied separately after the production schema and migration history have been reconciled.
 
-The included privacy and terms pages are placeholders, not legal advice. File storage is modeled in the schema but no upload implementation is enabled yet. The login flow should receive rate limiting and origin/CSRF protections before public launch.
+## Public website
 
+The public website contains eight routes:
 
-## Current scope and limitations
+- `/` — Home
+- `/about` — About KRAFENIO
+- `/services` — Engineering capabilities
+- `/industries` — Target industry areas
+- `/careers` — Culture and career inquiries
+- `/contact` — Business inquiry form
+- `/privacy` — Privacy policy draft
+- `/terms` — Terms of use draft
 
-The starter includes the public corporate pages, contact inquiry intake, session-based login, a role-aware workspace shell, dashboard metrics, starter directory pages for key records, and a client project overview. It is an MVP foundation, not a fully completed enterprise platform. Create/update/delete workflows, granular client and employee row-level authorization for every module, recruitment candidate self-service, email verification/password reset, file upload/storage, notification delivery, audit event integration, rate limiting, CSRF/origin controls, comprehensive tests, and legal review remain required before production launch.
+The public interface uses the Modern Clarity design direction: white navigation, navy and indigo hero panels, cyan accents, restrained outline icons, responsive card layouts, and a dark footer. Shared content is centralized in `src/data/site-content.ts`.
 
-The `privacy` and `terms` content is placeholder copy. Do not publish it as final legal policy.
+### Contact inquiry handling
+
+The contact endpoint validates and limits the request body, checks the request origin when an Origin header is present, applies a honeypot field, and uses a best-effort in-memory per-process rate limit before storing inquiries in PostgreSQL. The rate limiter allows five requests per IP key in a 15-minute window and is not shared across application instances. It relies on the trusted reverse proxy setting `x-real-ip` or appending the client address to `x-forwarded-for`. Add an edge or shared-store rate limiter before scaling or relying on it as the only production abuse control.
+
+The endpoint stores an inquiry; it does not send email or promise a response time.
+
+## Company content and publication rules
+
+- Do not publish unverified founding dates, developer counts, client logos, testimonials, project outcomes, certifications, legal registrations, or guarantees.
+- Do not publish confidential founder or personnel information.
+- Careers content must not invent job vacancies.
+- The Privacy and Terms pages are drafts. Confirm the legal entity, jurisdiction, actual hosting and database providers, cookies/analytics, data-retention schedule, and legal wording before treating them as final policies.
+
+## Existing platform status
+
+The internal workspace, authentication, Prisma schema, and client portal have been retained. The workspace layout now redirects client-only accounts to `/portal` and restricts the company-wide workspace to internal management roles. This is a narrow access-control correction, not a complete authorization audit. Individual module permissions, employee self-service, recruitment workflows, document storage, notifications, audit integration, MFA, password reset, distributed rate limiting, and comprehensive automated tests remain separate work.
+
+## Deployment notes
+
+The original project documentation referenced Render. Confirm the actual production host and its runtime configuration before deploying. Set `DATABASE_URL`, `AUTH_SECRET`, and `APP_URL` as server-side environment variables. Never commit or distribute `.env` files. Do not overwrite a working production database or run schema changes until its current schema and migration history have been backed up and reconciled.

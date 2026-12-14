@@ -1,3 +1,42 @@
-"use client";
-import {FormEvent,useState} from "react";
-export default function Contact(){const [msg,setMsg]=useState("");const [busy,setBusy]=useState(false);async function send(e:FormEvent<HTMLFormElement>){e.preventDefault();setBusy(true);const f=new FormData(e.currentTarget);try{const r=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(f.entries()))});const j=await r.json();if(!r.ok)throw new Error(j.message);setMsg("Thanks — your inquiry has been received.");e.currentTarget.reset()}catch(x){setMsg(x instanceof Error?x.message:"Unable to send inquiry.")}finally{setBusy(false)}}return <main className="section"><div className="container"><div className="eyebrow">CONTACT KRAFENIO</div><h1>Let’s build something meaningful.</h1><p className="lead">Tell us what you are trying to achieve.</p><form className="form" onSubmit={send}><label className="field">Name<input name="name" required minLength={2}/></label><label className="field">Email<input name="email" type="email" required/></label><label className="field">Company<input name="company"/></label><label className="field">Subject<input name="subject" required minLength={3}/></label><label className="field">Message<textarea name="message" rows={6} required minLength={10}/></label><p role="status">{msg}</p><button className="btn" disabled={busy}>{busy?"Sending…":"Send inquiry"}</button></form></div></main>}
+import { MessageCircle, Network, Send } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
+import { ContactForm } from "@/components/ui/contact-form";
+
+export const metadata = pageMetadata({
+  title: "Contact KRAFENIO — Start a Project",
+  description: "Contact KRAFENIO about a software engineering project, technology challenge, or general business inquiry.",
+  path: "/contact",
+});
+
+export default function ContactPage() {
+  return (
+    <main id="main" className="contact-page">
+      <section className="contact-hero">
+        <div className="container">
+          <p className="eyebrow">CONTACT US</p>
+          <h1>Let&apos;s talk about your next project.</h1>
+          <p>Tell us what you are trying to achieve. Share a project idea, a technical challenge, or a general business question.</p>
+        </div>
+      </section>
+      <section className="section contact-section">
+        <div className="container contact-layout">
+          <aside className="contact-aside">
+            <p className="eyebrow">START A CONVERSATION</p>
+            <h2>Good work starts with a clear conversation.</h2>
+            <p>Give us a little context and we can understand what you are looking to build, improve, or explore.</p>
+            <div className="contact-points">
+              <div className="contact-point"><span><MessageCircle size={19} aria-hidden="true" /></span><div><strong>Project inquiries</strong><p>Describe your goals, requirements, or current challenge.</p></div></div>
+              <div className="contact-point"><span><Network size={19} aria-hidden="true" /></span><div><strong>Partnership conversations</strong><p>Share an idea for collaboration or technology integration.</p></div></div>
+              <div className="contact-point"><span><Send size={19} aria-hidden="true" /></span><div><strong>General questions</strong><p>Use the form for questions about KRAFENIO and its capabilities.</p></div></div>
+            </div>
+            <div className="contact-operating-note"><span className="operating-dot" /> International · Remote-first</div>
+          </aside>
+          <div className="contact-form-card">
+            <div className="contact-form-heading"><h2>Send an inquiry</h2><p>Fields marked with * are required.</p></div>
+            <ContactForm />
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

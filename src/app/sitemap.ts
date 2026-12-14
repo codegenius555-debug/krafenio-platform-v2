@@ -1,11 +1,7 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = "https://krafenio.duckdns.org";
+const SITE_URL = (process.env.APP_URL || "https://krafenio.duckdns.org").replace(/\/$/, "");
 
-/**
- * Generates https://krafenio.duckdns.org/sitemap.xml
- * Keep this list limited to canonical, public pages.
- */
 export default function sitemap(): MetadataRoute.Sitemap {
   const publicPages = [
     { path: "/", priority: 1.0, changeFrequency: "weekly" as const },
