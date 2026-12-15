@@ -228,7 +228,6 @@ export const industryDetails: IndustryDetail[] = [
       "Operational reporting for service and workflow activity",
     ],
     example: "A wellness clinic coordinates appointments, client registration, and administrative follow-ups using separate tools. A centralized administrative application could help staff manage bookings, collect intake information, send reminders, and monitor outstanding tasks.",
-    considerations: "Projects involving health or other regulated data require appropriate legal and domain review, privacy safeguards, access controls, auditability, secure data handling, and any applicable compliance measures. KRAFENIO should only undertake such work when the required expertise and safeguards are in place.",
   },
   {
     title: "Education & Training",

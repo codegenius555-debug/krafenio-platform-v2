@@ -59,7 +59,7 @@ export default function IndustriesPage() {
               <h2>Let&apos;s find a practical way forward.</h2>
               <p>Tell us about your workflows, technology challenges, and business goals. We can start by understanding the problem and exploring what a suitable solution could look like.</p>
             </div>
-            <Link className="button button-primary" href="/contact">
+            <Link className="button button-primary w-50" href="/contact">
               Discuss Your Project <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
