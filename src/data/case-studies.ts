@@ -27,9 +27,6 @@ export type CaseStudy = {
   visuals: CaseStudyVisual[];
 };
 
-export const caseStudyDisclosure =
-  "These pages summarize anonymized individual engineering experience and representative delivery scenarios. They are not client endorsements or claims that each project was delivered by KRAFENIO as an organization. Client names, identifying details, and quantitative results are omitted unless permission and supporting evidence are available.";
-
 export const caseStudies: CaseStudy[] = [
   {
     slug: "multi-vendor-commerce",

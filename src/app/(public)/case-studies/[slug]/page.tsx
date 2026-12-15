@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Image as ImageIcon } from "lucide-react";
-import { caseStudies, caseStudyDisclosure } from "@/data/case-studies";
+import { caseStudies } from "@/data/case-studies";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -62,11 +62,6 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
 
       <main id="main" className="case-study-content">
         <div className="container">
-          <aside className="case-study-disclosure" role="note">
-            <strong>Anonymized engineering experience</strong>
-            <p>{caseStudyDisclosure}</p>
-          </aside>
-
           <section className="case-study-section case-study-overview-grid">
             <div>
               <p className="eyebrow">THE CONTEXT</p>

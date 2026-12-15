@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { caseStudies, caseStudyDisclosure } from "@/data/case-studies";
+import { caseStudies } from "@/data/case-studies";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -24,11 +24,6 @@ export default function CaseStudiesPage() {
 
       <section className="section case-studies-section">
         <div className="container">
-          <div className="case-study-disclosure" role="note">
-            <strong>About these examples</strong>
-            <p>{caseStudyDisclosure}</p>
-          </div>
-
           <SectionHeading
             eyebrow="SELECTED EXPERIENCE"
             title="Five challenges. Five engineering perspectives."

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalLayout eyebrow="LEGAL INFORMATION" title="Privacy Policy" intro="This draft explains the information submitted through the KRAFENIO website and how inquiry information is used. Last updated: 14 December 2026.">
+    <LegalLayout eyebrow="LEGAL INFORMATION" title="Privacy Policy">
       <section><h2>1. Who this policy covers</h2><p>This policy applies to the public KRAFENIO website and information submitted through its contact form. KRAFENIO is the brand name used on this website. The legal entity name, registration details, and operating jurisdiction must be added after they are confirmed.</p></section>
       <section><h2>2. Information collected</h2><p>When you submit the contact form, the website requests your full name, email address, and message. You may also provide your company name. Please do not include passwords, payment information, government identification numbers, or other sensitive personal information in the message.</p></section>
       <section><h2>3. How inquiry information is used</h2><p>Information submitted through the contact form is used to receive, review, and respond to the inquiry and to understand the request being made. Contact submissions are stored in the website application database.</p></section>

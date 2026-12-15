@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalLayout eyebrow="LEGAL INFORMATION" title="Terms of Use" intro="These draft terms describe basic expectations for using the KRAFENIO website. Last updated: 14 December 2026.">
+    <LegalLayout eyebrow="LEGAL INFORMATION" title="Terms of Use">
       <section><h2>1. About these terms</h2><p>These terms apply to your access to and use of the KRAFENIO website. KRAFENIO is the brand name used on this website. The legal entity that operates the website and its registered address must be confirmed and added before these terms are finalized.</p></section>
       <section><h2>2. Website information</h2><p>The website provides general information about KRAFENIO&apos;s stated software engineering and technology-solutions capabilities. Website content is provided for general informational purposes and is not, by itself, an offer, statement of work, or commitment to provide a particular service.</p></section>
       <section><h2>3. Acceptable use</h2><p>You may use the website for lawful purposes. You must not attempt to disrupt the website, gain unauthorized access to systems or data, submit malicious content, or use the website in a way that violates applicable law or the rights of others.</p></section>
