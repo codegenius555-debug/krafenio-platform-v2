@@ -46,6 +46,21 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ message: "This request could not be accepted." }, { status: 403 });
   }
 
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  const forwardedFor = request.headers.get("x-forwarded-for")
+    ?.split(",")
+    .map((value) => value.trim())
+    .filter(Boolean)
+    .at(-1);
+  const ip = realIp || forwardedFor || "unknown";
+  const rate = checkRateLimit(`contact:${ip}`);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { message: "Too many inquiries were submitted from this connection. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } },
+    );
+  }
+
   const contentLength = Number(request.headers.get("content-length") || 0);
   if (Number.isFinite(contentLength) && contentLength > 12_000) {
     return NextResponse.json({ message: "The submitted message is too large." }, { status: 413 });
@@ -77,21 +92,6 @@ export async function POST(request: NextRequest) {
   const idempotencyKey = z.string().uuid().safeParse(request.headers.get("idempotency-key"));
   if (!idempotencyKey.success) {
     return NextResponse.json({ message: "Please refresh the form and try again." }, { status: 400 });
-  }
-
-  const realIp = request.headers.get("x-real-ip")?.trim();
-  const forwardedFor = request.headers.get("x-forwarded-for")
-    ?.split(",")
-    .map((value) => value.trim())
-    .filter(Boolean)
-    .at(-1);
-  const ip = realIp || forwardedFor || "unknown";
-  const rate = checkRateLimit(`contact:${ip}`);
-  if (!rate.allowed) {
-    return NextResponse.json(
-      { message: "Too many inquiries were submitted from this connection. Please try again later." },
-      { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } },
-    );
   }
 
   try {
