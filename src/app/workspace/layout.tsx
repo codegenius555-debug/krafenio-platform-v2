@@ -28,6 +28,9 @@ export default async function WorkspaceLayout({ children }: { children: React.Re
         <Link className="brand" href="/">KRAFENIO<span>.</span></Link>
         <p className="eyebrow" style={{ marginTop: 28 }}>COMPANY WORKSPACE</p>
         {links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+        {user.roles.includes("SUPER_ADMIN") || user.roles.includes("ADMIN")
+          ? <Link href="/workspace/inquiries">Website inquiries</Link>
+          : null}
       </aside>
       <div>
         <header className="topbar"><strong>KRAFENIO Workspace</strong><span>{user.name} · {user.roles.join(", ")}</span></header>
