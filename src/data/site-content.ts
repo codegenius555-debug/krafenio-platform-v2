@@ -68,6 +68,106 @@ export const services: IconContent[] = [
   },
 ];
 
+export type ServiceDetail = IconContent & {
+  problem: string;
+  howWeHelp: string;
+  deliverables: string[];
+  example: string;
+};
+
+export const serviceDetails: ServiceDetail[] = [
+  {
+    title: "Software Engineering",
+    description: "Custom applications and software components shaped around the way your business works.",
+    icon: Code2,
+    problem: "Disconnected workflows, outdated tools, or customer experiences that no longer fit the way the business operates can make everyday work harder.",
+    howWeHelp: "We clarify the requirements and design, build, or improve web applications, internal tools, backend services, and APIs with an emphasis on maintainable code and usable interfaces.",
+    deliverables: [
+      "Web application development",
+      "Backend services and API development",
+      "Responsive frontend implementation",
+      "Database design and integration",
+      "Maintenance, refactoring, and feature development",
+    ],
+    example: "A growing service business needs a customer portal where people can register, update account details, submit service requests, and track progress while staff manage approvals in one place.",
+  },
+  {
+    title: "AI & Automation",
+    description: "Practical AI and workflow automation for repetitive tasks and information-heavy work.",
+    icon: Sparkles,
+    problem: "Employees may spend time repeating the same tasks, searching through large document collections, or moving information manually between systems.",
+    howWeHelp: "We identify suitable tasks and select automation or AI approaches based on data sensitivity, expected accuracy, and cost. Where decisions need judgment, we include human review and exception handling.",
+    deliverables: [
+      "Workflow automation and system-triggered actions",
+      "AI-assisted search and knowledge retrieval",
+      "Document classification and information extraction",
+      "AI service integration into existing applications",
+      "Human review and exception-handling workflows",
+    ],
+    example: "An organization has policy and process documents spread across shared folders. Staff need to ask questions in plain language, receive answers grounded in approved documents, and route uncertain requests to a person for review.",
+  },
+  {
+    title: "Cloud & DevOps",
+    description: "Consistent software delivery and operational foundations suited to your application.",
+    icon: Cloud,
+    problem: "Manual releases, inconsistent environments, and limited operational visibility can make deployments harder to repeat and issues harder to investigate.",
+    howWeHelp: "We configure cloud environments and deployment workflows, introduce automation where it adds value, and improve monitoring, backups, and recovery practices to match the application's scale and risk.",
+    deliverables: [
+      "Cloud environment configuration",
+      "CI/CD pipeline setup",
+      "Containerization where appropriate",
+      "Logging, monitoring, and alerting",
+      "Backup, recovery, and deployment documentation",
+    ],
+    example: "A team deploys a business application manually and has limited visibility after release. A consistent pipeline, environment configuration, health checks, alerts, and documented rollback steps make releases easier to repeat and operate.",
+  },
+  {
+    title: "Data Engineering",
+    description: "Dependable data flows that make business information easier to access and use.",
+    icon: Database,
+    problem: "Business information spread across separate applications can be inconsistent, difficult to reconcile, and time-consuming to prepare for reporting.",
+    howWeHelp: "We connect data sources, design ETL or ELT pipelines, validate and transform records, and prepare dependable foundations for operational reporting and analysis.",
+    deliverables: [
+      "Data source integration",
+      "ETL/ELT pipeline design",
+      "Data validation and quality checks",
+      "Database and reporting foundations",
+      "Operational dashboards and scheduled data flows",
+    ],
+    example: "A business maintains customer, order, and inventory data in separate systems. Scheduled pipelines validate and combine the information for a shared operational dashboard.",
+  },
+  {
+    title: "Quality Engineering",
+    description: "Repeatable testing and risk-focused checks throughout the software delivery process.",
+    icon: ShieldCheck,
+    problem: "When testing is mostly manual or happens only near release, regressions can be missed and teams may lack a clear view of release readiness.",
+    howWeHelp: "We identify important user journeys and technical risks, create repeatable API and browser tests, and make quality checks part of the development and release workflow.",
+    deliverables: [
+      "Test planning and risk-based coverage",
+      "API and integration testing",
+      "End-to-end browser testing",
+      "Regression test automation",
+      "Release checks and defect reporting",
+    ],
+    example: "An e-commerce team frequently changes its checkout flow. Automated API and browser tests check key journeys and flag regressions before a release.",
+  },
+  {
+    title: "Enterprise Integration",
+    description: "Reliable connections between applications, services, and business data.",
+    icon: Workflow,
+    problem: "Teams may re-enter the same information across CRM, ERP, billing, and internal applications, creating delays and inconsistent records.",
+    howWeHelp: "We connect systems through APIs, webhooks, or scheduled synchronization, with attention to authentication, validation, retries, error handling, and ongoing monitoring.",
+    deliverables: [
+      "REST API and webhook integration",
+      "Application-to-application data exchange",
+      "Authentication and authorization integration",
+      "Scheduled synchronization",
+      "Integration monitoring and error handling",
+    ],
+    example: "A business wants customer and order updates to move between its CRM and order-management system. The integration validates records, retries recoverable failures, and surfaces unresolved updates for review.",
+  },
+];
+
 export const industries: IconContent[] = [
   {
     title: "Financial Services",
