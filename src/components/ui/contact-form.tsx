@@ -51,7 +51,7 @@ export function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit} aria-busy={busy}>
+    <form className="contact-form" onSubmit={handleSubmit} onChange={() => { submissionKey.current = null; }} aria-busy={busy}>
       <div className="form-row">
         <label className="form-field">
           <span>Full name <span aria-hidden="true">*</span></span>
