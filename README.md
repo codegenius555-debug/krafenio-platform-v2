@@ -61,9 +61,21 @@ The public interface uses the Modern Clarity design direction: white navigation,
 
 ### Contact inquiry handling
 
-The contact endpoint validates and limits the request body, checks the request origin when an Origin header is present, applies a honeypot field, and uses a best-effort in-memory per-process rate limit before storing inquiries in PostgreSQL. The rate limiter allows five requests per IP key in a 15-minute window and is not shared across application instances. It relies on the trusted reverse proxy setting `x-real-ip` or appending the client address to `x-forwarded-for`. Add an edge or shared-store rate limiter before scaling or relying on it as the only production abuse control.
+The public contact form collects a name, email address, message, and optional company, service category, timeframe, and budget range. The server validates the fields independently of browser validation, checks the request origin, enforces a request-size limit, applies a honeypot, and uses an idempotency key to prevent accidental duplicate records. Submissions are stored in the PostgreSQL `Inquiry` model before email notifications are attempted.
 
-The endpoint stores an inquiry; it does not send email or promise a response time.
+The endpoint applies a best-effort in-memory rate limit of five requests per IP key in a 15-minute window. This limiter is local to one Node.js process and is not shared across application instances. It relies on the trusted reverse proxy setting `x-real-ip` or appending the client address to `x-forwarded-for`. Configure a shared or edge rate limiter before scaling horizontally or treating this as the only production abuse control.
+
+Optional email notifications use the Resend API without an additional runtime dependency. Configure these server-side environment variables to enable an internal notification and a sender acknowledgement:
+
+- `RESEND_API_KEY` — Resend API key.
+- `CONTACT_FROM_EMAIL` — sender address on a domain verified with Resend.
+- `CONTACT_TO_EMAIL` — monitored company mailbox for new enquiries.
+
+If email configuration is absent or delivery fails, the enquiry remains saved. Its notification status is visible to administrators in `/workspace/inquiries`. Do not add these secrets to source control or expose them to browser code.
+
+Users with the `SUPER_ADMIN` or `ADMIN` role can review the latest 100 enquiries and update their lead status in the internal workspace. Statuses are New, Reviewing, Awaiting Information, In Discussion, Qualified, and Closed. The workspace also displays whether email notifications were sent, partially sent, failed, or are not configured.
+
+The privacy page remains a draft. Confirm the legal entity, applicable jurisdiction, actual service providers, retention period, and privacy wording before publication.
 
 ## Company content and publication rules
 
