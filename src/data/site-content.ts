@@ -1,19 +1,20 @@
 import {
   BriefcaseBusiness,
-  Building2,
   Cloud,
   Code2,
   Database,
+  GraduationCap,
   Globe2,
   Handshake,
   HeartPulse,
-  Layers3,
   Lightbulb,
-  RadioTower,
+  MessagesSquare,
+  Rocket,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
   Target,
+  Truck,
   UsersRound,
   Workflow,
   type LucideIcon,
@@ -168,59 +169,148 @@ export const serviceDetails: ServiceDetail[] = [
   },
 ];
 
-export const industries: IconContent[] = [
+export type IndustryDetail = IconContent & {
+  problem: string;
+  howWeHelp: string;
+  deliverables: string[];
+  example: string;
+  considerations?: string;
+};
+
+export const industryDetails: IndustryDetail[] = [
   {
-    title: "Financial Services",
-    description: "Secure, scalable, and reliable digital solutions for financial services.",
+    title: "Professional Services",
+    description: "Helping professional service businesses simplify client management, coordinate daily operations, and deliver better digital experiences.",
     icon: BriefcaseBusiness,
+    problem: "Consultancies and other service organizations may manage clients, projects, appointments, documents, and billing across disconnected applications. Scattered information and manual administration can make it harder to maintain visibility and provide a consistent client experience.",
+    howWeHelp: "We develop digital tools that help service teams manage client relationships and coordinate their operations. This can include client portals, appointment workflows, document handling, project tracking, and connections to billing or accounting systems.",
+    deliverables: [
+      "Client portals for requests, documents, and project updates",
+      "Client onboarding and information-collection workflows",
+      "Appointment scheduling, availability, and reminders",
+      "Document upload, organization, sharing, and approvals",
+      "Project, task, milestone, and deadline tracking",
+      "Billing and accounting-system integrations",
+      "Dashboards for client activity and operational tasks",
+    ],
+    example: "A consulting firm manages client information through email, spreadsheets, and separate project tools. A centralized portal could let clients submit information, upload documents, and view project updates while staff coordinate assignments, milestones, and billing workflows.",
   },
   {
-    title: "Healthcare",
-    description: "Technology that can support care delivery and operational efficiency.",
-    icon: HeartPulse,
-  },
-  {
-    title: "Telecommunications",
-    description: "Digital platforms, connected systems, and integration.",
-    icon: RadioTower,
-  },
-  {
-    title: "Enterprise Technology",
-    description: "Custom solutions that support productivity and business operations.",
-    icon: Building2,
-  },
-  {
-    title: "E-commerce",
-    description: "Scalable and seamless commerce experiences.",
+    title: "Retail & E-commerce",
+    description: "Building connected commerce experiences that help retailers manage products, orders, inventory, and customer interactions.",
     icon: ShoppingBag,
+    problem: "Retailers may operate across sales channels, inventory systems, payment providers, and fulfillment processes. When these systems are disconnected, product information can become inconsistent, stock updates may be delayed, and order management can require manual work.",
+    howWeHelp: "We engineer commerce applications and integrations that support the customer shopping experience and help internal teams manage sales and operations. Work can cover storefronts, product and order workflows, inventory synchronization, system integrations, and reporting.",
+    deliverables: [
+      "Responsive e-commerce storefronts and customer accounts",
+      "Product catalogs, categories, attributes, pricing, and search",
+      "Order processing, status, cancellation, returns, and fulfillment",
+      "Inventory synchronization across stores and warehouse systems",
+      "Payment-provider and transaction-workflow integrations",
+      "Customer account, order-history, and communication features",
+      "Dashboards for orders, sales, and inventory movement",
+    ],
+    example: "A retailer operates an online store and a physical sales location but maintains inventory separately. An integrated workflow could synchronize product availability and order information so staff can monitor orders, spot stock issues, and follow fulfillment progress.",
   },
   {
-    title: "Digital Platforms",
-    description: "Flexible platforms connecting people, data, and services.",
-    icon: Layers3,
+    title: "Healthcare & Wellness",
+    description: "Supporting healthcare and wellness organizations with digital tools for administrative coordination, appointment management, and secure information exchange.",
+    icon: HeartPulse,
+    problem: "Clinics and wellness providers coordinate appointments, client or patient information, documents, staff schedules, and administrative activities across multiple systems. Disconnected workflows and manual communication can create friction and make information harder to manage consistently.",
+    howWeHelp: "We can develop administrative applications and integrations for appointment coordination, digital intake, document workflows, and operational reporting. Any work involving sensitive or regulated information must be scoped with appropriate security, privacy, access, audit, and regulatory expertise.",
+    deliverables: [
+      "Appointment booking, scheduling, availability, and reminders",
+      "Patient or client portals for approved information and requests",
+      "Digital registration, intake, and consent workflows",
+      "Controlled document submission, sharing, and access",
+      "Administrative dashboards for appointments and outstanding tasks",
+      "Integrations with authorized scheduling, billing, and CRM systems",
+      "Operational reporting for service and workflow activity",
+    ],
+    example: "A wellness clinic coordinates appointments, client registration, and administrative follow-ups using separate tools. A centralized administrative application could help staff manage bookings, collect intake information, send reminders, and monitor outstanding tasks.",
+    considerations: "Projects involving health or other regulated data require appropriate legal and domain review, privacy safeguards, access controls, auditability, secure data handling, and any applicable compliance measures. KRAFENIO should only undertake such work when the required expertise and safeguards are in place.",
+  },
+  {
+    title: "Education & Training",
+    description: "Creating digital learning and administrative solutions that help educational organizations manage learners, courses, enrollment, and communication.",
+    icon: GraduationCap,
+    problem: "Schools and training providers may manage registration, course materials, progress information, schedules, and communication across different systems. Manual processes can make enrollment coordination and progress reporting harder to manage.",
+    howWeHelp: "We build and integrate digital platforms that support educational administration and organized learning experiences. Solutions can connect enrollment workflows, learning portals, content management, progress tracking, and communication tools.",
+    deliverables: [
+      "Learning portals for courses, resources, and learning activities",
+      "Registration, application, admission, and onboarding workflows",
+      "Course catalogs, schedules, and content management",
+      "Dashboards for learner activity and course progress",
+      "Notifications, reminders, announcements, and scheduled messages",
+      "Assessment submission and results-management workflows",
+      "Reports for enrollment, participation, and course completion",
+    ],
+    example: "A professional training provider manages registrations, course assignments, and learner progress through spreadsheets and separate communication tools. A learning platform could let students register, access materials, monitor progress, and receive notifications while administrators manage enrollment and reporting.",
+  },
+  {
+    title: "Logistics & Operations",
+    description: "Improving operational visibility and coordination through connected systems, automated workflows, and practical digital tools.",
+    icon: Truck,
+    problem: "Logistics and operations teams coordinate orders, inventory, shipments, schedules, suppliers, and delivery activities across multiple systems. Fragmented information can make it difficult to identify delays, coordinate resources, and respond to unexpected changes.",
+    howWeHelp: "We develop operational applications and integrations that bring relevant information together and make workflows easier to monitor. This can support shipment visibility, scheduling, status updates, operational dashboards, and communication between business systems.",
+    deliverables: [
+      "Order-tracking interfaces and fulfillment status",
+      "Shipment dashboards using available carrier and event data",
+      "Scheduling tools for deliveries, resources, and operations",
+      "Integrations between warehouse, inventory, and order systems",
+      "Dashboards for orders, deliveries, and operational indicators",
+      "Automated status updates, alerts, and exception handling",
+      "Integrations with ERP, carrier APIs, suppliers, and internal apps",
+      "Reports for delays, bottlenecks, and recurring workflow issues",
+    ],
+    example: "A distribution business receives orders in one system, manages warehouse operations in another, and receives delivery updates from external carriers. An integrated dashboard could consolidate order and shipment information, highlight delayed deliveries, and surface issues that need attention.",
+  },
+  {
+    title: "Technology & Startups",
+    description: "Helping technology companies and startups turn product ideas into dependable software and build practical engineering foundations for growth.",
+    icon: Rocket,
+    problem: "Early-stage companies often need to validate ideas, develop products, integrate external services, and establish reliable infrastructure with limited time and resources. As products evolve, teams may also need to improve architecture, testing, deployment, and reliability.",
+    howWeHelp: "We support product engineering from initial development through ongoing improvement. Work can include MVP development, frontend and backend engineering, API development, cloud foundations, automated testing, and integrations with external platforms.",
+    deliverables: [
+      "MVP development focused on essential user needs",
+      "Frontend, backend, and full-stack product engineering",
+      "Backend services and API development",
+      "Cloud hosting, infrastructure, and deployment setup",
+      "Automated testing, regression checks, and release validation",
+      "Codebase assessment, refactoring, and maintainability improvements",
+      "Payment, authentication, and third-party API integrations",
+      "Ongoing feature development and application maintenance",
+    ],
+    example: "A startup has validated a business idea and needs to turn its concept into a working web application. An initial release could focus on registration, core workflows, an administrative interface, and backend APIs, then evolve through user feedback, integrations, automated testing, and infrastructure improvements.",
   },
 ];
 
+export const industries: IconContent[] = industryDetails.map(({ title, description, icon }) => ({
+  title,
+  description,
+  icon,
+}));
+
 export const homeValues: IconContent[] = [
   {
-    title: "Global Collaboration",
-    description: "Bring perspectives and skills together across disciplines and geographies.",
-    icon: Globe2,
-  },
-  {
-    title: "Real Impact",
-    description: "Keep the business problem and the people it affects in focus.",
-    icon: Target,
-  },
-  {
-    title: "Thoughtful Engineering",
-    description: "Make practical decisions and build with maintainability in mind.",
+    title: "Clear Thinking First",
+    description: "We work to understand the problem, business context, users, and existing workflows before recommending a solution.",
     icon: Lightbulb,
   },
   {
-    title: "Teamwork",
-    description: "Work with trust, clear communication, and shared ownership.",
-    icon: UsersRound,
+    title: "Practical Technology Choices",
+    description: "We aim for solutions that fit the requirements, budget, existing systems, and operating environment.",
+    icon: Target,
+  },
+  {
+    title: "Transparent Delivery",
+    description: "We communicate scope, trade-offs, progress, and risks clearly throughout the engagement.",
+    icon: MessagesSquare,
+  },
+  {
+    title: "Built to Be Maintained",
+    description: "We consider documentation, testing, security, and future changes—not just the first release.",
+    icon: ShieldCheck,
   },
 ];
 

@@ -10,7 +10,7 @@ import { ValueCard } from "@/components/ui/value-card";
 
 export const metadata = pageMetadata({
   title: "KRAFENIO — Software Engineering & Technology Solutions",
-  description: "KRAFENIO designs, builds, integrates, and improves digital products and technology platforms through thoughtful engineering.",
+  description: "KRAFENIO helps businesses build software, connect systems, and improve everyday workflows through practical software engineering and technology services.",
   path: "/",
 });
 
@@ -50,7 +50,7 @@ export default function HomePage() {
 
       <section className="section section-soft">
         <div className="container">
-          <SectionHeading eyebrow="WHY KRAFENIO" title="Good engineering starts with good principles." description="Our work is guided by how we think, how we collaborate, and the care we bring to the details." align="center" />
+          <SectionHeading eyebrow="WHY KRAFENIO" title="A thoughtful engineering partner." description="Clear thinking first. Practical technology choices. Transparent delivery. Software built to be maintained." align="center" />
           <div className="card-grid card-grid-four values-grid">
             {homeValues.map((item) => <ValueCard key={item.title} item={item} compact />)}
           </div>
@@ -59,11 +59,11 @@ export default function HomePage() {
 
       <section className="section section-industries">
         <div className="container">
-          <SectionHeading eyebrow="INDUSTRIES WE UNDERSTAND" title="Different contexts. Thoughtful technology." description="We apply our engineering capabilities with attention to the environments, workflows, and people each solution needs to serve." />
+          <SectionHeading eyebrow="INDUSTRIES WE SUPPORT" title="Technology shaped around the way your industry works." description="Every industry has different workflows, systems, and challenges. We apply practical engineering capabilities to the needs of each organization." />
           <div className="card-grid card-grid-three industry-preview-grid">
             {industries.map((item) => <IndustryCard key={item.title} item={item} linked />)}
           </div>
-          <div className="section-link-row"><Link className="text-link" href="/industries">Explore industries <ArrowRight size={17} aria-hidden="true" /></Link></div>
+          <div className="section-link-row"><Link className="text-link" href="/industries">Explore industry solutions <ArrowRight size={17} aria-hidden="true" /></Link></div>
         </div>
       </section>
 
