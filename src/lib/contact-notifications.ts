@@ -24,21 +24,28 @@ function escapeHtml(value: string) {
 }
 
 async function sendEmail(payload: Record<string, unknown>, apiKey: string) {
-  try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(10_000),
-      cache: "no-store",
-    });
-    return response.ok;
-  } catch {
-    return false;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(10_000),
+        cache: "no-store",
+      });
+      if (response.ok) return true;
+      if (response.status < 500 || attempt === 1) return false;
+    } catch {
+      if (attempt === 1) return false;
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 500));
   }
+
+  return false;
 }
 
 /**
