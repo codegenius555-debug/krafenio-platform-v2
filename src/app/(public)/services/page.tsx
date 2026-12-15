@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { services, serviceSteps } from "@/data/site-content";
+import { serviceDetails, serviceSteps } from "@/data/site-content";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { ServiceCard } from "@/components/ui/service-card";
+import { ServiceDetailCard } from "@/components/ui/service-detail-card";
 
 export const metadata = pageMetadata({
   title: "Software Engineering & Technology Services — KRAFENIO",
@@ -15,12 +15,12 @@ export const metadata = pageMetadata({
 export default function ServicesPage() {
   return (
     <main id="main">
-      <PageHero eyebrow="OUR SERVICES" title="Technology capabilities that create real business value." description="From application engineering to connected enterprise systems, we help organizations shape practical solutions around their goals." compact />
+      <PageHero eyebrow="OUR SERVICES" title="Practical technology services for real business needs." description="We help teams design, build, connect, and improve software. Explore the work each capability can support, the deliverables it may include, and a typical use case." compact />
       <section className="section">
         <div className="container">
-          <SectionHeading eyebrow="ENGINEERING CAPABILITIES" title="What we can help you build." description="Six connected capabilities, brought together around the needs of your product, platform, or organization." />
+          <SectionHeading eyebrow="ENGINEERING CAPABILITIES" title="Clear support for complex technology work." description="Each service explains the business challenge, the work we can take on, potential deliverables, and an example of where it can help." />
           <div className="card-grid card-grid-two service-detail-grid">
-            {services.map((item) => <ServiceCard key={item.title} item={item} />)}
+            {serviceDetails.map((item, index) => <ServiceDetailCard key={item.title} item={item} index={index} />)}
           </div>
         </div>
       </section>
