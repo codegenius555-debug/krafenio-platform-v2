@@ -17,12 +17,20 @@ type InquiryRecord = {
   createdAt: string;
 };
 
-function InquiryRow({ inquiry }: { inquiry: InquiryRecord }) {
+function InquiryRow({
+  inquiry,
+  emailNotificationsConfigured,
+}: {
+  inquiry: InquiryRecord;
+  emailNotificationsConfigured: boolean;
+}) {
   const initialStatus = INQUIRY_STATUSES.includes(inquiry.status as InquiryStatus)
     ? inquiry.status as InquiryStatus
     : "NEW";
   const [status, setStatus] = useState<InquiryStatus>(initialStatus);
+  const [notificationStatus, setNotificationStatus] = useState(inquiry.notificationStatus);
   const [saving, setSaving] = useState(false);
+  const [retrying, setRetrying] = useState(false);
   const [feedback, setFeedback] = useState("");
 
   async function updateStatus(nextStatus: InquiryStatus) {
@@ -39,7 +47,7 @@ function InquiryRow({ inquiry }: { inquiry: InquiryRecord }) {
       });
       const result = await response.json().catch(() => ({})) as { message?: string };
       if (!response.ok) throw new Error(result.message || "The status could not be updated.");
-      setFeedback("Saved");
+      setFeedback("Status saved.");
     } catch (error) {
       setStatus(previousStatus);
       setFeedback(error instanceof Error ? error.message : "The status could not be updated.");
@@ -48,7 +56,26 @@ function InquiryRow({ inquiry }: { inquiry: InquiryRecord }) {
     }
   }
 
-  const notificationClass = inquiry.notificationStatus.toLowerCase().replace(/[^a-z]+/g, "-");
+  async function retryNotifications() {
+    setRetrying(true);
+    setFeedback("");
+
+    try {
+      const response = await fetch(`/api/workspace/inquiries/${encodeURIComponent(inquiry.id)}/notify`, {
+        method: "POST",
+      });
+      const result = await response.json().catch(() => ({})) as { status?: string; message?: string };
+      if (!response.ok) throw new Error(result.message || "The notification retry failed.");
+      if (result.status) setNotificationStatus(result.status);
+      setFeedback(result.message || "Notification attempt completed.");
+    } catch (error) {
+      setFeedback(error instanceof Error ? error.message : "The notification retry failed.");
+    } finally {
+      setRetrying(false);
+    }
+  }
+
+  const notificationClass = notificationStatus.toLowerCase().replace(/[^a-z]+/g, "-");
 
   return (
     <tr>
@@ -73,8 +100,13 @@ function InquiryRow({ inquiry }: { inquiry: InquiryRecord }) {
       </td>
       <td>
         <span className={`inquiry-notification inquiry-notification-${notificationClass}`}>
-          {inquiry.notificationStatus.replaceAll("_", " ")}
+          {notificationStatus.replaceAll("_", " ")}
         </span>
+        {emailNotificationsConfigured && notificationStatus !== "SENT" ? (
+          <button className="inquiry-retry-button" type="button" onClick={() => void retryNotifications()} disabled={retrying}>
+            {retrying ? "Retrying..." : "Retry emails"}
+          </button>
+        ) : null}
       </td>
       <td>
         <select
@@ -88,6 +120,7 @@ function InquiryRow({ inquiry }: { inquiry: InquiryRecord }) {
             <option key={value} value={value}>{INQUIRY_STATUS_LABELS[value]}</option>
           ))}
         </select>
+        {saving ? <span className="inquiry-status-feedback" role="status">Saving...</span> : null}
         {feedback ? <span className="inquiry-status-feedback" role="status">{feedback}</span> : null}
       </td>
     </tr>
@@ -134,7 +167,13 @@ export function InquiryManagement({
                 </tr>
               </thead>
               <tbody>
-                {inquiries.map((inquiry) => <InquiryRow key={inquiry.id} inquiry={inquiry} />)}
+                {inquiries.map((inquiry) => (
+                  <InquiryRow
+                    key={inquiry.id}
+                    inquiry={inquiry}
+                    emailNotificationsConfigured={emailNotificationsConfigured}
+                  />
+                ))}
               </tbody>
             </table>
           </div>
