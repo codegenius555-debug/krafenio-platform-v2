@@ -8,7 +8,7 @@ type InquiryNotificationInput = {
   message: string;
 };
 
-export type InquiryNotificationStatus = "SENT" | "PARTIAL" | "FAILED" | "NOT_CONFIGURED";
+export type InquiryNotificationStatus = "ACCEPTED" | "PARTIAL" | "FAILED" | "NOT_CONFIGURED";
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (character) => {
@@ -103,7 +103,7 @@ export async function sendInquiryNotifications(input: InquiryNotificationInput):
   ]);
   const delivered = results.filter(Boolean).length;
 
-  if (delivered === 2) return "SENT";
+  if (delivered === 2) return "ACCEPTED";
   if (delivered === 1) return "PARTIAL";
   return "FAILED";
 }
