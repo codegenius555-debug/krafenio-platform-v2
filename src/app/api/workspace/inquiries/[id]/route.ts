@@ -46,6 +46,9 @@ export async function PATCH(
   }
 
   try {
+    const existing = await db.inquiry.findUnique({ where: { id }, select: { id: true } });
+    if (!existing) return NextResponse.json({ message: "The inquiry could not be found." }, { status: 404 });
+
     const inquiry = await db.inquiry.update({
       where: { id },
       data: { status: parsed.data.status },
@@ -53,6 +56,6 @@ export async function PATCH(
     });
     return NextResponse.json({ success: true, inquiry });
   } catch {
-    return NextResponse.json({ message: "The inquiry could not be updated. Please try again." }, { status: 404 });
+    return NextResponse.json({ message: "The inquiry could not be updated. Please try again." }, { status: 503 });
   }
 }
