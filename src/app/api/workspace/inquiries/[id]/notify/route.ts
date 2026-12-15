@@ -39,8 +39,8 @@ export async function POST(
   try {
     const inquiry = await db.inquiry.findUnique({ where: { id } });
     if (!inquiry) return NextResponse.json({ message: "The inquiry could not be found." }, { status: 404 });
-    if (inquiry.notificationStatus === "SENT") {
-      return NextResponse.json({ success: true, status: "SENT", message: "Both notification emails were previously accepted by the email provider." });
+    if (inquiry.notificationStatus === "ACCEPTED") {
+      return NextResponse.json({ success: true, status: "ACCEPTED", message: "Both notification emails were previously accepted by the email provider." });
     }
 
     const notificationStatus = await sendInquiryNotifications({
@@ -58,7 +58,7 @@ export async function POST(
       data: { notificationStatus },
     });
 
-    const message = notificationStatus === "SENT"
+    const message = notificationStatus === "ACCEPTED"
       ? "Both notification emails were accepted by the email provider."
       : notificationStatus === "NOT_CONFIGURED"
         ? "Email notifications are not configured on the server."
