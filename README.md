@@ -75,7 +75,7 @@ If email configuration is absent or delivery fails, the enquiry remains saved. I
 
 Users with the `SUPER_ADMIN` or `ADMIN` role can review the latest 100 enquiries and update their lead status in the internal workspace. Statuses are New, Reviewing, Awaiting Information, In Discussion, Qualified, and Closed. The workspace also displays whether email notifications were sent, partially sent, failed, or are not configured.
 
-The privacy page remains a draft. Confirm the legal entity, applicable jurisdiction, actual service providers, retention period, and privacy wording before publication.
+The new inquiry fields require a database schema update before the updated form is deployed. For local development, run \`pnpm prisma db push\` after reviewing the schema. For production, back up the database and reconcile its existing schema and migration history before preparing and applying a reviewed migration; do not rely on an automatic production \`db push\`. The privacy page remains a draft. Confirm the legal entity, applicable jurisdiction, actual service providers, retention period, and privacy wording before publication.
 
 ## Company content and publication rules
 
