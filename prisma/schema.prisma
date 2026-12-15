@@ -307,7 +307,7 @@ model Inquiry {
   status                String   @default("NEW")
   notificationStatus    String   @default("PENDING")
   createdAt             DateTime @default(now())
-  updatedAt             DateTime @updatedAt
+  updatedAt             DateTime @default(now()) @updatedAt
 
   @@index([status, createdAt])
   @@index([notificationStatus, createdAt])
