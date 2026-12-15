@@ -103,7 +103,7 @@ function InquiryRow({
           {notificationStatus.replaceAll("_", " ")}
         </span>
         {emailNotificationsConfigured && notificationStatus !== "ACCEPTED" ? (
-          <button className="inquiry-retry-button" type="button" onClick={() => void retryNotifications()} disabled={retrying}>
+          <button className="inquiry-retry-button" type="button" title="Retries both emails. If one was already accepted by the provider, it may be sent again." onClick={() => void retryNotifications()} disabled={retrying}>
             {retrying ? "Retrying..." : "Retry emails"}
           </button>
         ) : null}
