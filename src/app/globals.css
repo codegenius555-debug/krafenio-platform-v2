@@ -759,7 +759,7 @@ img { max-width: 100%; }
 .inquiry-message-details summary { color: #8ce6f2; cursor: pointer; font-weight: 700; }
 .inquiry-message-details p { margin: 8px 0 0; color: #b8c7d8; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 .inquiry-notification { display: inline-block; padding: 5px 8px; border: 1px solid #38506a; border-radius: 999px; color: #c1ccda; font-size: 9px; font-weight: 800; text-transform: uppercase; white-space: nowrap; }
-.inquiry-notification-sent { border-color: #23634e; background: rgba(22, 163, 111, .12); color: #8ee2bf; }
+.inquiry-notification-accepted { border-color: #23634e; background: rgba(22, 163, 111, .12); color: #8ee2bf; }
 .inquiry-notification-failed, .inquiry-notification-partial { border-color: #75404a; background: rgba(190, 60, 75, .12); color: #ffb4bd; }
 .inquiry-notification-not-configured, .inquiry-notification-pending { border-color: #705d32; background: rgba(214, 166, 64, .1); color: #f3d38e; }
 .workspace .inquiry-status-select {
