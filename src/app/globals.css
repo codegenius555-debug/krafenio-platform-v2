@@ -780,3 +780,18 @@ img { max-width: 100%; }
   .inquiry-table-panel { padding: 17px; }
   .inquiry-table-heading { align-items: flex-start; flex-direction: column; }
 }
+
+.inquiry-retry-button {
+  display: block;
+  margin-top: 7px;
+  padding: 5px 8px;
+  border: 1px solid #38506a;
+  border-radius: 6px;
+  background: #102840;
+  color: #8ce6f2;
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.inquiry-retry-button:hover { border-color: #8ce6f2; color: white; }
+.inquiry-retry-button:disabled { cursor: wait; opacity: .6; }
