@@ -23,15 +23,33 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
+  const canonicalPath = "/case-studies/" + study.slug;
+  const socialImage = "/images/krafenio-social-card.png";
+
   return {
     title: study.title + " — KRAFENIO",
     description: study.summary,
-    alternates: { canonical: "/case-studies/" + study.slug },
+    alternates: { canonical: canonicalPath },
     openGraph: {
       title: study.title + " — KRAFENIO",
       description: study.summary,
+      url: canonicalPath,
       siteName: "KRAFENIO",
       type: "article",
+      images: [
+        {
+          url: socialImage,
+          width: 1200,
+          height: 630,
+          alt: study.title + " — KRAFENIO",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: study.title + " — KRAFENIO",
+      description: study.summary,
+      images: [socialImage],
     },
   };
 }
