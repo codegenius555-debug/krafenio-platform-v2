@@ -110,7 +110,7 @@ export function ContactForm() {
       </div>
 
       <p className="form-privacy" id="contact-privacy">
-        By submitting this form, you acknowledge our <a href="/privacy">Privacy Policy</a>. Please don't include passwords, payment details, or other sensitive information.
+        By submitting this form, you acknowledge our <a href="/privacy">Privacy Policy</a>. Please don&apos;t include passwords, payment details, or other sensitive information.
       </p>
 
       {feedback ? (
