@@ -957,3 +957,199 @@ img { max-width: 100%; }
 }
 .inquiry-retry-button:hover { border-color: #8ce6f2; color: white; }
 .inquiry-retry-button:disabled { cursor: wait; opacity: .6; }
+
+
+/* Consistent responsive behavior for all public card collections */
+@media (max-width: 760px) {
+  .card-grid-three,
+  .card-grid-four,
+  .card-grid-five,
+  .card-grid-two,
+  .case-study-grid,
+  .visual-guidance-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card-grid,
+  .case-study-grid,
+  .visual-guidance-grid,
+  .service-detail-grid,
+  .industry-detail-grid,
+  .why-krafenio-grid {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .feature-card,
+  .value-card,
+  .approach-step,
+  .case-study-card,
+  .visual-guidance-card,
+  .service-detail-card,
+  .industry-detail-card,
+  .why-krafenio-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .feature-card,
+  .value-card,
+  .approach-step,
+  .case-study-card,
+  .visual-guidance-card {
+    padding: 22px;
+  }
+
+  .case-study-card h2,
+  .service-detail-card-header h2,
+  .industry-detail-card-header h2,
+  .visual-guidance-card h3 {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .case-study-card-topline {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .case-study-category {
+    max-width: 100%;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .case-study-card-stack,
+  .case-study-tech-list {
+    gap: 7px;
+  }
+
+  .case-study-tag,
+  .case-study-tech-pill {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .service-detail-card-content,
+  .industry-detail-card-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-detail-deliverables,
+  .industry-detail-deliverables {
+    grid-column: auto;
+  }
+
+  .service-detail-deliverables ul,
+  .industry-detail-deliverables ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .architecture-panel {
+    min-width: 0;
+    padding: 18px 14px;
+  }
+
+  .architecture-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .architecture-flow li {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .architecture-index {
+    width: 32px;
+    height: 32px;
+    font-size: 10px;
+  }
+
+  .architecture-flow li:not(:last-child)::after {
+    top: 34px;
+    left: 15px;
+  }
+
+  .architecture-node {
+    min-width: 0;
+    padding: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .case-study-overview-grid,
+  .case-study-two-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-study-challenge,
+  .case-study-outcomes {
+    min-width: 0;
+    padding: 19px;
+  }
+
+  .case-study-cta,
+  .inline-cta-panel,
+  .contact-cta-panel {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .case-study-cta .button,
+  .inline-cta-panel .button,
+  .contact-cta-panel .button {
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  .service-jump-nav {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+}
+
+@media (max-width: 380px) {
+  .container { width: calc(100% - 28px); }
+  .feature-card,
+  .value-card,
+  .approach-step,
+  .case-study-card,
+  .visual-guidance-card,
+  .service-detail-card,
+  .industry-detail-card,
+  .why-krafenio-card {
+    padding: 17px;
+    border-radius: 12px;
+  }
+  .service-detail-card-header,
+  .industry-detail-card-header {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .service-detail-card-header .card-icon,
+  .industry-detail-card-header .card-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .case-study-detail-hero h1,
+  .page-hero-copy h1,
+  .contact-hero h1 {
+    font-size: clamp(30px, 9vw, 35px);
+  }
+  .case-study-tech-pill { font-size: 10px; }
+}
+
+/* Prevent card hover movement from causing touch-layout jitter */
+@media (hover: none) and (pointer: coarse) {
+  .feature-card-link:hover,
+  .case-study-card:hover,
+  .service-detail-card:hover {
+    transform: none;
+  }
+}
