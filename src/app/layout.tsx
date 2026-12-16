@@ -10,7 +10,7 @@ const organizationSchema = {
   url: siteUrl,
   logo: {
     "@type": "ImageObject",
-    url: `${siteUrl}/brand/krafenio-logo.png`,
+    url: `${siteUrl}/brand/krafenio-mark.png`,
   },
   image: `${siteUrl}/images/krafenio-social-card.png`,
   description:
@@ -31,6 +31,7 @@ const websiteSchema = {
   "@type": "WebSite",
   "@id": `${siteUrl}/#website`,
   name: "KRAFENIO",
+  alternateName: "Krafenio",
   url: siteUrl,
   publisher: { "@id": `${siteUrl}/#organization` },
   inLanguage: "en",
