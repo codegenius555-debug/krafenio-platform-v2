@@ -7,7 +7,8 @@ export const metadata: Metadata = {
     title: "Privacy Policy — KRAFENIO",
     description: "Read how information submitted through the KRAFENIO website is handled.",
     path: "/privacy",
-  }),
+ 
+  robots: { index: false, follow: true },
 };
 
 export default function PrivacyPage() {
