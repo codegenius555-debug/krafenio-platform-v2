@@ -58,18 +58,21 @@ export const services: IconContent[] = [
     icon: Database,
   },
   {
-    title: "Quality Engineering",
-    description: "Software testing, test automation, and thoughtful quality practices.",
+    title: "Software Testing & Quality Engineering",
+    description: "Software testing, test automation, and release confidence built into delivery.",
     icon: ShieldCheck,
   },
   {
-    title: "Enterprise Integration",
-    description: "API development and dependable connections between business systems.",
+    title: "Systems Integration & APIs",
+    description: "API development and reliable connections between the tools your teams use.",
     icon: Workflow,
   },
 ];
 
 export type ServiceDetail = IconContent & {
+  id: string;
+  navLabel: string;
+  relatedCaseStudy?: { href: string; title: string };
   problem: string;
   howWeHelp: string;
   deliverables: string[];
@@ -79,6 +82,12 @@ export type ServiceDetail = IconContent & {
 export const serviceDetails: ServiceDetail[] = [
   {
     title: "Software Engineering",
+    id: "software-engineering",
+    navLabel: "Software",
+    relatedCaseStudy: {
+      href: "/case-studies/multi-vendor-commerce",
+      title: "Multi-vendor commerce marketplace",
+    },
     description: "Custom applications and software components shaped around the way your business works.",
     icon: Code2,
     problem: "Disconnected workflows, outdated tools, or customer experiences that no longer fit the way the business operates can make everyday work harder.",
@@ -94,6 +103,12 @@ export const serviceDetails: ServiceDetail[] = [
   },
   {
     title: "AI & Automation",
+    id: "ai-automation",
+    navLabel: "AI & Automation",
+    relatedCaseStudy: {
+      href: "/case-studies/ai-knowledge-assistant",
+      title: "AI-powered internal knowledge assistant",
+    },
     description: "Practical AI and workflow automation for repetitive tasks and information-heavy work.",
     icon: Sparkles,
     problem: "Employees may spend time repeating the same tasks, searching through large document collections, or moving information manually between systems.",
@@ -109,6 +124,12 @@ export const serviceDetails: ServiceDetail[] = [
   },
   {
     title: "Cloud & DevOps",
+    id: "cloud-devops",
+    navLabel: "Cloud & DevOps",
+    relatedCaseStudy: {
+      href: "/case-studies/cloud-test-environment-provisioning",
+      title: "Automated cloud test-environment provisioning",
+    },
     description: "Consistent software delivery and operational foundations suited to your application.",
     icon: Cloud,
     problem: "Manual releases, inconsistent environments, and limited operational visibility can make deployments harder to repeat and issues harder to investigate.",
@@ -124,6 +145,12 @@ export const serviceDetails: ServiceDetail[] = [
   },
   {
     title: "Data Engineering",
+    id: "data-engineering",
+    navLabel: "Data",
+    relatedCaseStudy: {
+      href: "/case-studies/logistics-shipment-event-processing",
+      title: "Logistics shipment event processing",
+    },
     description: "Dependable data flows that make business information easier to access and use.",
     icon: Database,
     problem: "Business information spread across separate applications can be inconsistent, difficult to reconcile, and time-consuming to prepare for reporting.",
@@ -138,8 +165,10 @@ export const serviceDetails: ServiceDetail[] = [
     example: "A business maintains customer, order, and inventory data in separate systems. Scheduled pipelines validate and combine the information for a shared operational dashboard.",
   },
   {
-    title: "Quality Engineering",
-    description: "Repeatable testing and risk-focused checks throughout the software delivery process.",
+    title: "Software Testing & Quality Engineering",
+    id: "software-testing-quality-engineering",
+    navLabel: "Software Testing",
+    description: "Software testing and risk-focused quality practices throughout the delivery process.",
     icon: ShieldCheck,
     problem: "When testing is mostly manual or happens only near release, regressions can be missed and teams may lack a clear view of release readiness.",
     howWeHelp: "We identify important user journeys and technical risks, create repeatable API and browser tests, and make quality checks part of the development and release workflow.",
@@ -153,7 +182,13 @@ export const serviceDetails: ServiceDetail[] = [
     example: "An e-commerce team frequently changes its checkout flow. Automated API and browser tests check key journeys and flag regressions before a release.",
   },
   {
-    title: "Enterprise Integration",
+    title: "Systems Integration & APIs",
+    id: "systems-integration-apis",
+    navLabel: "Integration",
+    relatedCaseStudy: {
+      href: "/case-studies/payment-orchestration",
+      title: "Financial services payment orchestration",
+    },
     description: "Reliable connections between applications, services, and business data.",
     icon: Workflow,
     problem: "Teams may re-enter the same information across CRM, ERP, billing, and internal applications, creating delays and inconsistent records.",
