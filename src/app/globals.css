@@ -957,3 +957,235 @@ img { max-width: 100%; }
 }
 .inquiry-retry-button:hover { border-color: #8ce6f2; color: white; }
 .inquiry-retry-button:disabled { cursor: wait; opacity: .6; }
+
+
+/* Cross-page card responsiveness and narrow-screen overflow safeguards */
+.card-grid > *,
+.approach-grid > *,
+.why-krafenio-grid > *,
+.case-study-grid > *,
+.visual-guidance-grid > * {
+  min-width: 0;
+}
+
+.feature-card,
+.value-card,
+.approach-step,
+.service-detail-card,
+.industry-detail-card,
+.why-krafenio-card,
+.case-study-card,
+.visual-guidance-card,
+.architecture-node,
+.case-study-challenge,
+.case-study-outcomes {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.feature-card h3,
+.value-card h3,
+.approach-step h3,
+.service-detail-card h2,
+.industry-detail-card h2,
+.case-study-card h2,
+.visual-guidance-card h3,
+.architecture-node h4 {
+  overflow-wrap: anywhere;
+}
+
+.case-study-card-topline {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.case-study-category {
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.case-study-card-stack,
+.case-study-tech-list {
+  min-width: 0;
+}
+
+.case-study-tag,
+.case-study-tech-pill {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  /* Long two-column service and industry profiles need more reading width. */
+  .card-grid-two {
+    grid-template-columns: 1fr;
+  }
+
+  /* Five-card value grids become two columns before reaching phone widths. */
+  .card-grid-five {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .approach-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspace .stats,
+  .workspace .grid-3,
+  .workspace-content .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-study-card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .feature-card,
+  .value-card,
+  .approach-step,
+  .why-krafenio-card {
+    min-height: 0;
+  }
+
+  .case-study-card {
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .case-study-card h2 {
+    margin-top: 16px;
+    font-size: 19px;
+  }
+
+  .case-study-card-topline {
+    gap: 7px 12px;
+  }
+
+  .case-study-category {
+    font-size: 10px;
+  }
+
+  .case-study-detail-hero h1 {
+    font-size: clamp(30px, 9vw, 35px);
+    overflow-wrap: anywhere;
+  }
+
+  .case-study-tech-list {
+    gap: 7px;
+  }
+
+  .case-study-tech-pill,
+  .case-study-tag {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  .architecture-flow li {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .architecture-flow li:not(:last-child)::after {
+    top: 36px;
+    left: 16px;
+  }
+
+  .architecture-index {
+    width: 34px;
+    height: 34px;
+  }
+
+  .architecture-node {
+    padding: 13px;
+  }
+
+  .visual-guidance-card {
+    padding: 18px;
+  }
+
+  .case-study-cta,
+  .inline-cta-panel,
+  .contact-cta-panel {
+    align-items: stretch;
+  }
+
+  .case-study-cta .button,
+  .inline-cta-panel .button,
+  .contact-cta-panel .button {
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  .service-detail-card,
+  .industry-detail-card {
+    padding: 19px;
+  }
+
+  .service-detail-card-header,
+  .industry-detail-card-header {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .service-detail-card-header .card-icon,
+  .industry-detail-card-header .card-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .service-detail-card-header h2,
+  .industry-detail-card-header h2 {
+    font-size: 17px;
+  }
+
+  .service-detail-deliverables ul,
+  .industry-detail-deliverables ul {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace .stats,
+  .workspace .grid-3,
+  .workspace-content .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .feature-card,
+  .value-card,
+  .approach-step,
+  .service-detail-card,
+  .industry-detail-card,
+  .why-krafenio-card,
+  .case-study-card,
+  .visual-guidance-card {
+    padding: 16px;
+  }
+
+  .case-study-challenge,
+  .case-study-outcomes,
+  .architecture-panel {
+    padding: 15px 12px;
+  }
+
+  .architecture-node {
+    padding: 11px;
+  }
+
+  .case-study-detail-hero h1 {
+    font-size: 30px;
+  }
+
+  .case-study-tech-pill,
+  .case-study-tag {
+    padding: 5px 7px;
+    font-size: 9px;
+  }
+}
