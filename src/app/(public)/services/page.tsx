@@ -6,7 +6,7 @@ import { PageHero } from "@/components/ui/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ServiceDetailCard } from "@/components/ui/service-detail-card";
 
-const siteUrl = (process.env.APP_URL || "https://krafenio.duckdns.org").replace(/\\/$/, "");
+const siteUrl = (process.env.APP_URL || "https://krafenio.duckdns.org").replace(/\/$/, "");
 
 const reasons = [
   {
