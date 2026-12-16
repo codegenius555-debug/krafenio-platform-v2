@@ -7,7 +7,8 @@ export const metadata: Metadata = {
     title: "Terms of Use — KRAFENIO",
     description: "Review the terms for accessing and using the KRAFENIO website.",
     path: "/terms",
-  }),
+ 
+  robots: { index: false, follow: true },
 };
 
 export default function TermsPage() {
